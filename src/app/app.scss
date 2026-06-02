@@ -1,0 +1,22 @@
+:host {
+  --primary-color: #1976d2;
+  --accent-color: #ff6b6b;
+  --warn-color: #f57c00;
+
+  display: block;
+  height: 100%;
+}
+
+::ng-deep {
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fafafa;
+  }
+}
+

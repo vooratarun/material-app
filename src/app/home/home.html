@@ -1,0 +1,409 @@
+<!-- Navigation Toolbar -->
+<mat-toolbar color="primary" class="navbar">
+  <button mat-icon-button class="menu-icon">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="logo">🌍 WanderLust</span>
+
+  <span class="spacer"></span>
+
+  <button mat-button>Destinations</button>
+  <button mat-button>Packages</button>
+  <button mat-button>Blog</button>
+  <button mat-button>About</button>
+
+  <button mat-raised-button color="accent" class="sign-in">Sign In</button>
+  <button mat-button [matMenuTriggerFor]="menu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item>My Bookings</button>
+    <button mat-menu-item>Profile</button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item>Logout</button>
+  </mat-menu>
+</mat-toolbar>
+
+<!-- Hero Section -->
+<section class="hero" [@fadeIn]>
+  <div class="hero-content">
+    <h1 class="hero-title">Discover Your Next Adventure</h1>
+    <p class="hero-subtitle">Explore the world's most beautiful destinations</p>
+
+    <!-- Search Box -->
+    <div class="search-box" [@slideIn]>
+      <mat-form-field class="search-field">
+        <mat-label>Where to?</mat-label>
+        <input matInput [(ngModel)]="searchFilters.destination" placeholder="Enter destination">
+        <mat-icon matSuffix>location_on</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field class="search-field">
+        <mat-label>Check-in</mat-label>
+        <input matInput [matDatepicker]="startPicker" [(ngModel)]="searchFilters.checkIn">
+        <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+        <mat-datepicker #startPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="search-field">
+        <mat-label>Check-out</mat-label>
+        <input matInput [matDatepicker]="endPicker" [(ngModel)]="searchFilters.checkOut">
+        <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+        <mat-datepicker #endPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="search-field">
+        <mat-label>Travelers</mat-label>
+        <mat-select [(ngModel)]="searchFilters.travelers">
+          <mat-option value="1">1 Person</mat-option>
+          <mat-option value="2">2 People</mat-option>
+          <mat-option value="3">3 People</mat-option>
+          <mat-option value="4plus">4+ People</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="accent" (click)="onSearch()" class="search-btn">
+        <mat-icon>search</mat-icon>
+        Search
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Destinations Section -->
+<section class="destinations-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Destinations</h2>
+      <p>Explore our handpicked collection of incredible travel destinations</p>
+    </div>
+
+    <div class="destinations-grid" [@fadeIn]>
+      <mat-card *ngFor="let destination of destinations; let i = index"
+                class="destination-card"
+                (click)="onDestinationSelect(destination)">
+        <div class="destination-image">
+          <img [src]="destination.image" [alt]="destination.name">
+          <div class="destination-overlay">
+            <button mat-raised-button color="accent" class="view-btn">
+              View Details
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <mat-card-content class="destination-content">
+          <div class="destination-header">
+            <div>
+              <h3>{{ destination.name }}</h3>
+              <p class="country">{{ destination.country }}</p>
+            </div>
+            <span class="price">${{ destination.price }}</span>
+          </div>
+
+          <p class="description">{{ destination.description }}</p>
+
+          <div class="rating-section">
+            <div class="rating">
+              <mat-icon class="star-icon">star</mat-icon>
+              <span class="rating-value">{{ destination.rating }}</span>
+            </div>
+            <span class="reviews">({{ destination.reviews }} reviews)</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<!-- Travel Packages Section -->
+<section class="packages-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2>Popular Travel Packages</h2>
+      <p>All-inclusive packages designed for unforgettable experiences</p>
+    </div>
+
+    <div class="packages-grid" [@fadeIn]>
+      <mat-card *ngFor="let pkg of travelPackages"
+                class="package-card"
+                (click)="onPackageSelect(pkg)">
+        <img mat-card-image [src]="pkg.image" [alt]="pkg.title">
+
+        <mat-card-content class="package-content">
+          <div class="package-header">
+            <h3>{{ pkg.title }}</h3>
+            <span class="duration" [attr.aria-label]="pkg.duration">
+              <mat-icon>schedule</mat-icon>
+              {{ pkg.duration }}
+            </span>
+          </div>
+
+          <p class="package-description">{{ pkg.description }}</p>
+
+          <div class="destinations-list">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ pkg.destinations.join(' • ') }}</span>
+          </div>
+
+          <div class="package-footer">
+            <div class="price-section">
+              <p class="package-price">From <strong>${{ pkg.price }}</strong></p>
+            </div>
+            <button mat-raised-button color="accent">Book Now</button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<!-- Material Components Demo Section -->
+<section class="material-demos-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2>Angular Material Component Examples</h2>
+      <p>Interactive demos for table, dialog, snack bar, and progress spinner</p>
+    </div>
+
+    <div class="demo-layout">
+      <mat-card class="demo-card">
+        <mat-card-content>
+          <h3>MatTableModule</h3>
+          <table mat-table [dataSource]="tableDestinations" class="demo-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Destination</th>
+              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="country">
+              <th mat-header-cell *matHeaderCellDef>Country</th>
+              <td mat-cell *matCellDef="let row">{{ row.country }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="price">
+              <th mat-header-cell *matHeaderCellDef>From</th>
+              <td mat-cell *matCellDef="let row">${{ row.price }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="rating">
+              <th mat-header-cell *matHeaderCellDef>Rating</th>
+              <td mat-cell *matCellDef="let row">{{ row.rating }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="demo-card">
+        <mat-card-content>
+          <h3>MatDialog / MatSnackBar / MatProgressSpinner</h3>
+
+          <div class="demo-actions">
+            <button mat-raised-button color="primary" (click)="openDialogExample()">
+              Open Dialog
+            </button>
+            <button mat-stroked-button color="primary" (click)="showSnackBarExample()">
+              Show Snack Bar
+            </button>
+            <button mat-flat-button color="accent" (click)="toggleLoadingExample()">
+              Load Deals
+            </button>
+          </div>
+
+          <div class="spinner-wrap" *ngIf="isLoadingRecommendations">
+            <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
+            <span>Loading recommendations...</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="demo-card">
+        <mat-card-content>
+          <h3>MatProgressBar / MatBottomSheet / MatTooltip</h3>
+
+          <div class="demo-actions">
+            <button
+              mat-raised-button
+              color="accent"
+              (click)="startBookingProgress()"
+              matTooltip="Simulate a booking process with progress indicator"
+              matTooltipPosition="above">
+              Start Booking
+            </button>
+            <button
+              mat-stroked-button
+              color="primary"
+              (click)="openBottomSheetExample()"
+              matTooltip="Open travel tips and recommendations">
+              Travel Tips
+            </button>
+          </div>
+
+          <div class="progress-wrap" *ngIf="showProgressBar">
+            <mat-progress-bar mode="determinate" [value]="bookingProgress"></mat-progress-bar>
+            <span class="progress-label">{{ bookingProgress | number: '1.0-0' }}% Complete</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-us-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose WanderLust</h2>
+      <p>Trusted by millions of travelers worldwide</p>
+    </div>
+
+    <div class="features-grid" [@fadeIn]>
+      <mat-card class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon" color="accent">verified</mat-icon>
+          <h3>Verified Experiences</h3>
+          <p>All our destinations and packages are carefully curated and verified by our expert travel guides.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon" color="accent">card_travel</mat-icon>
+          <h3>Best Price Guarantee</h3>
+          <p>We guarantee the lowest prices on the market with flexible payment options and exclusive deals.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon" color="accent">support_agent</mat-icon>
+          <h3>24/7 Support</h3>
+          <p>Our dedicated support team is available round the clock to assist you with any queries.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon" color="accent">security</mat-icon>
+          <h3>Secure Booking</h3>
+          <p>Book with confidence using our secure payment gateway and comprehensive travel insurance.</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-content">
+      <h2>Stay Updated with Travel Deals</h2>
+      <p>Subscribe to our newsletter and get exclusive deals and travel tips delivered to your inbox</p>
+
+      <div class="newsletter-form">
+        <mat-form-field>
+          <mat-label>Enter your email</mat-label>
+          <input matInput type="email" placeholder="your@email.com">
+        </mat-form-field>
+        <button mat-raised-button color="primary">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>WanderLust</h4>
+        <p>Making travel dreams a reality since 2020</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Packages</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <button mat-icon-button>
+            <mat-icon>facebook</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>public</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>photo_library</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>video_library</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 WanderLust Travel. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<ng-template #packageDialogTemplate>
+  <h2 mat-dialog-title>Special Limited-Time Offer</h2>
+  <mat-dialog-content>
+    Book any highlighted package in the next 24 hours and get free airport pickup.
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Maybe Later</button>
+    <button mat-raised-button color="primary" mat-dialog-close>Claim Offer</button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #bottomSheetTemplate>
+  <mat-list>
+    <h3 mat-subheader>Travel Tips</h3>
+    <mat-list-item>
+      <mat-icon matListItemIcon>flight_takeoff</mat-icon>
+      <div matLine>Book early for better deals</div>
+      <div matLine>Get up to 40% off with advance reservations</div>
+    </mat-list-item>
+    <mat-list-item>
+      <mat-icon matListItemIcon>card_giftcard</mat-icon>
+      <div matLine>Join our loyalty program</div>
+      <div matLine>Earn points on every booking</div>
+    </mat-list-item>
+    <mat-list-item>
+      <mat-icon matListItemIcon>shield</mat-icon>
+      <div matLine>Travel insurance included</div>
+      <div matLine>All bookings covered up to $5000</div>
+    </mat-list-item>
+    <mat-list-item>
+      <mat-icon matListItemIcon>language</mat-icon>
+      <div matLine>24/7 multi-language support</div>
+      <div matLine>Chat, call, or email anytime</div>
+    </mat-list-item>
+  </mat-list>
+</ng-template>
+
